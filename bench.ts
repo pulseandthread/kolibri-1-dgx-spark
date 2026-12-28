@@ -8,6 +8,7 @@ async function run(label: string, promptChars: number, maxTokens: number, thinki
     chat_template_kwargs: thinking ? { reasoning_effort: "low" } : { enable_thinking: false } };
   const t0 = performance.now(); let tFirst = 0, n = 0, usage: any = null;
   const r = await fetch(U, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${r.statusText}: ${await r.text()}`);
   const reader = r.body!.getReader(); const dec = new TextDecoder(); let buf = "";
   while (true) { const { done, value } = await reader.read(); if (done) break; buf += dec.decode(value, { stream: true });
     const lines = buf.split("\n"); buf = lines.pop()!;

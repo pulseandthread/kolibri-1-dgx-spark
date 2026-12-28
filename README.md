@@ -1,5 +1,6 @@
 # Kolibri-1 on one DGX Spark (GB10, 128 GB): what you get
-n![Kolibri-1 on one DGX Spark](kolibri-1-one-spark.png)
+
+![Kolibri-1 on one DGX Spark](kolibri-1-one-spark.png)
 
 
 Field numbers from a single DGX Spark (Gigabyte AI TOP ATOM, GB10, 128 GB unified memory), measured 3 Oct 2026 the
@@ -62,4 +63,12 @@ Each stream decoded at 31.9 to 32.6 tok/s; aggregate 111.6 tok/s. Time to first 
 
 ## Reproduce
 
+Pre-download `Aleph-Alpha/Kolibri-1` into `$HF_CACHE` (default `~/.cache/huggingface`), or run `HF_HUB_OFFLINE=0 ./serve_kolibri.sh` on first start so vLLM can fetch the checkpoint.
+
 `bench.ts` (Deno) runs the table above against a server: `deno run -A bench.ts http://HOST:8001/v1/chat/completions`. It uses a synthetic prompt, so the prefix-cache does not skew the first-token times.
+
+## License & Credits
+
+- Scripts and benchmark write-up in this repository are licensed under the [MIT License](LICENSE).
+- Model weights: [`Aleph-Alpha/Kolibri-1`](https://huggingface.co/Aleph-Alpha/Kolibri-1) and `aleph-alpha-inference` plugin by Aleph Alpha (subject to their respective upstream licenses).
+- Serving engine: [vLLM](https://github.com/vllm-project/vllm) (Apache-2.0).
